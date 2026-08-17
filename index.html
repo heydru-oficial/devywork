@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Curso Relámpago - Drupal 10 Site Building</title>
+    <meta name="description" content="Aprende a usar Drupal 10 fácilmente y crea plataformas web impresionantes en menos de un mes.">
+    <meta name="keywords" content="Drupal 10, curso, relámpago, site building, web, Eduardo, Telaya">
+
+     <!-- Open Graph / Facebook -->
+     <meta property="og:title" content="Curso Relámpago - Drupal 10 Site Building">
+     <meta property="og:description" content="Aprende a usar Drupal 10 fácilmente y crea plataformas web impresionantes en menos de un mes.">
+     <meta property="og:image" content="https://devywork.com/images/libro_peque_final.png">
+     <meta property="og:url" content="https://devywork.com/">
+     <meta property="og:type" content="website">
+     <meta property="og:site_name" content="devywork" />
+     <meta property="fb:page_id" content="Devywork.oficial">
+ 
+     <!-- Instagram -->
+     <meta property="instapp:owner_user_id" content="devywork.oficial">
+ 
+     <!-- LinkedIn -->
+     <meta property="og:see_also" content="https://www.linkedin.com/company/devywork/">
+ 
+     <!-- TikTok -->
+     <meta property="og:see_also" content="https://www.tiktok.com/@devywork">
+    <script src="https://unpkg.com/pdf-lib@1.4.0"></script>
+    <script src="https://unpkg.com/downloadjs@1.4.7"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap');
+    </style>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jost:wght@700&family=Mulish&display=swap');
+    </style>
+    <style>
+        .fondo {
+            background-color: #0a0f12;
+            color: #F0F5FF;
+        }
+
+        .contador {
+            background-color: #392a93;
+        }
+
+        .flip-card {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            box-shadow: 0 2px 3px 0 rgba(0, 0, 0, .2);
+            border-radius: .1em;
+            font-size: 24px;
+        }
+
+        .top,
+        .bottom,
+        .flip-card .top-flip,
+        .flip-card .bottom-flip {
+            height: .75em;
+            line-height: 1;
+            padding: .25em;
+            overflow: hidden;
+        }
+
+        .top,
+        .flip-card .top-flip {
+            background-color: #392a93;
+            border-top-right-radius: .1em;
+            border-top-left-radius: .1em;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .bottom,
+        .flip-card .bottom-flip {
+            background-color: #392a93;
+            display: flex;
+            align-items: flex-end;
+            border-bottom-right-radius: .1em;
+            border-bottom-left-radius: .1em;
+        }
+
+        .flip-card .top-flip {
+            position: absolute;
+            width: 100%;
+            animation: flip-top 250ms ease-in;
+            transform-origin: bottom;
+        }
+
+        @keyframes flip-top {
+            100% {
+                transform: rotateX(90deg);
+            }
+        }
+
+        .flip-card .bottom-flip {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            animation: flip-bottom 250ms ease-out 250ms;
+            transform-origin: top;
+            transform: rotateX(90deg);
+        }
+
+        @keyframes flip-bottom {
+            100% {
+                transform: rotateX(0deg);
+            }
+        }
+
+        .container-b {
+            display: flex;
+            gap: .5em;
+            justify-content: center;
+        }
+
+        .container-segment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .segment {
+            display: flex;
+        }
+
+        .segment-title {
+            font-size: 24px;
+        }
+
+        .text-1 {
+            display: block !important;
+        }
+
+        .text-2 {
+            display: none !important;
+        }
+
+        @media (max-width: 495px) {
+            .text-1 {
+                display: none !important;
+            }
+
+            .text-2 {
+                display: block !important;
+            }
+        }
+
+    </style>
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.2/examples/pricing/">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+</head>
+<body class="fondo">
+<div class="container">
+    <main>
+        <div class="pb-3">
+            <div class="row">
+                <div class="container-b contador py-2">
+                    <div class="container-segment">
+                        <div class="segment">
+                            <div class="flip-card" id="data-hours-tens">
+                                <div class="top">0</div>
+                                <div class="bottom">0</div>
+                            </div>
+                            <div class="flip-card" id="data-hours-ones">
+                                <div class="top">2</div>
+                                <div class="bottom">2</div>
+                            </div>
+                            <div class="segment-title">h</div>
+                        </div>
+                    </div>
+                    <div class="container-segment">
+                        <div class="segment">
+                            <div class="flip-card" id="data-minutes-tens">
+                                <div class="top">0</div>
+                                <div class="bottom">0</div>
+                            </div>
+                            <div class="flip-card" id="data-minutes-ones">
+                                <div class="top">0</div>
+                                <div class="bottom">0</div>
+                            </div>
+                            <div class="segment-title">m</div>
+                        </div>
+                    </div>
+                    <div class="container-segment">
+                        <div class="segment">
+                            <div class="flip-card" id="data-seconds-tens">
+                                <div class="top">0</div>
+                                <div class="bottom">0</div>
+                            </div>
+                            <div class="flip-card" id="data-seconds-ones">
+                                <div class="top">0</div>
+                                <div class="bottom">0</div>
+                            </div>
+                            <div class="segment-title">s</div>
+                        </div>
+                    </div>
+                    <div class="segment-title ms-4 text-1">Obtenga acceso a este libro gratuito</div>
+                </div>
+                <div class="container contador text-2">
+                    <div class="segment-title text-center title text-2">Obtenga acceso a este libro gratuito</div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center my-4">
+            <img src="./images/libro_peque_final.png" width="250" height="300"/>
+        </div>
+        <div class="row mb-2 pb-5">
+            <div class="col-md-6 offset-md-3">
+                <p style="font-size: 20px;" class="text-center mb-4"><b>
+                    "Curso Relámpago - Drupal 10 Site Building"</b></p>
+                <p style="font-size: 18px;">
+                    Por: Eduardo Telaya
+                </p>
+                <p style="font-size: 18px;">
+                    Fecha de publicación: Diciembre 2022
+                </p>
+                <p style="font-size: 18px;">
+                    Aprende a usar Drupal 10 fácilmente y crea plataformas web impresionantes en menos de un mes.
+                </p>
+            </div>
+        </div>
+        <div class="row ">
+            <div class="col-md-6 offset-md-3">
+                <form class="needs-validation" action="./generator_book.php" method="post" style="font-family:Mulish">
+                    <div class="row g-3 ">
+                        <p>Registrate ahora para acceder a este libro electrònico GRATIS.<p>
+                        <div class="col-sm-6">
+                            <label for="name" class="form-label fw-bolder">Nombre*:</label>
+                            <input class="form-control" type="text" name="name" id="name" placeholder="Juan" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="last_name" class="form-label">Apellido*:</label>
+                            <input class="form-control" type="text" name="last_name" id="last_name" placeholder="Perez" required>
+                        </div>
+                        <br>
+                        <div class="col-12">
+                            <label for="mail" class="form-label">Correo*:</label>
+                            <input class="form-control" type="mail" name="mail" id="mail" placeholder="juan@example.com" required>
+                        </div>
+                        <br>
+                        <div class="col-12">
+                            <label for="dni" class="form-label">Docuemnto de Identidad (opcional): </label>
+                            <input class="form-control" type="text" name="dni" id="dni" placeholder="05671254">
+                        </div>
+                        <br>
+                        <div class="col-12">
+                            <label for="phone" class="form-label">Telefono*: </label>
+                            <div class="input-group has-validation">
+                                <select name="country_code" class=" input-group-text form-select" aria-label="Default select example" aria-describedby="phone">
+                                    <option value="51" selected>🇵🇪 Perú</option>
+                                    <option value="93">🇦🇫 Afganistán</option>
+                                    <option value="355">🇦🇱 Albania</option>
+                                    <option value="49">🇩🇪 Alemania</option>
+                                    <option value="376">🇦🇩 Andorra</option>
+                                    <option value="244">🇦🇴 Angola</option>
+                                    <option value="1">🇦🇮 Anguila</option>
+                                    <option value="1">🇦🇬 Antigua y Barbuda</option>
+                                    <option value="966">🇸🇦 Arabia Saudita</option>
+                                    <option value="213">🇩🇿 Argelia</option>
+                                    <option value="54">🇦🇷 Argentina</option>
+                                    <option value="374">🇦🇲 Armenia</option>
+                                    <option value="297">🇦🇼 Aruba</option>
+                                    <option value="61">🇦🇺 Australia</option>
+                                    <option value="43">🇦🇹 Austria</option>
+                                    <option value="994">🇦🇿 Azerbaiyán</option>
+                                    <option value="1">🇧🇸 Bahamas</option>
+                                    <option value="880">🇧🇩 Bangladés</option>
+                                    <option value="1">🇧🇧 Barbados</option>
+                                    <option value="973">🇧🇭 Baréin</option>
+                                    <option value="32">🇧🇪 Bélgica</option>
+                                    <option value="501">🇧🇿 Belice</option>
+                                    <option value="229">🇧🇯 Benín</option>
+                                    <option value="1">🇧🇲 Bermudas</option>
+                                    <option value="375">🇧🇾 Bielorrusia</option>
+                                    <option value="591">🇧🇴 Bolivia</option>
+                                    <option value="387">🇧🇦 Bosnia y Herzegovina</option>
+                                    <option value="267">🇧🇼 Botsuana</option>
+                                    <option value="55">🇧🇷 Brasil</option>
+                                    <option value="975">🇧🇹 Bután</option>
+                                    <option value="673">🇧🇳 Brunéi</option>
+                                    <option value="359">🇧🇬 Bulgaria</option>
+                                    <option value="226">🇧🇫 Burkina Faso</option>
+                                    <option value="257">🇧🇮 Burundi</option>
+                                    <option value="238">🇨🇻 Cabo Verde</option>
+                                    <option value="855">🇰🇭 Camboya</option>
+                                    <option value="237">🇨🇲 Camerún</option>
+                                    <option value="1">🇨🇦 Canadá</option>
+                                    <option value="974">🇶🇦 Catar</option>
+                                    <option value="235">🇹🇩 Chad</option>
+                                    <option value="56">🇨🇱 Chile</option>
+                                    <option value="86">🇨🇳 China</option>
+                                    <option value="39">🇻🇦 Ciudad del Vaticano</option>
+                                    <option value="57">🇨🇴 Colombia</option>
+                                    <option value="269">🇰🇲 Comoras</option>
+                                    <option value="242">🇨🇬 Congo</option>
+                                    <option value="850">🇰🇵 Corea del Norte</option>
+                                    <option value="82">🇰🇷 Corea del Sur</option>
+                                    <option value="225">🇨🇮 Costa de Marfil</option>
+                                    <option value="506">🇨🇷 Costa Rica</option>
+                                    <option value="385">🇭🇷 Croacia</option>
+                                    <option value="53">🇨🇺 Cuba</option>
+                                    <option value="599">🇨🇼 Curazao</option>
+                                    <option value="357">🇨🇾 Chipre</option>
+                                    <option value="45">🇩🇰 Dinamarca</option>
+                                    <option value="1">🇩🇲 Dominica</option>
+                                    <option value="593">🇪🇨 Ecuador</option>
+                                    <option value="20">🇪🇬 Egipto</option>
+                                    <option value="503">🇸🇻 El Salvador</option>
+                                    <option value="971">🇦🇪 Emiratos Árabes Unidos</option>
+                                    <option value="291">🇪🇷 Eritrea</option>
+                                    <option value="421">🇸🇰 Eslovaquia</option>
+                                    <option value="386">🇸🇮 Eslovenia</option>
+                                    <option value="1">🇺🇸 Estados Unidos</option>
+                                    <option value="34">🇪🇸 España</option>
+                                    <option value="372">🇪🇪 Estonia</option>
+                                    <option value="251">🇪🇹 Etiopía</option>
+                                    <option value="63">🇵🇭 Filipinas</option>
+                                    <option value="679">🇫🇯 Fiyi</option>
+                                    <option value="358">🇫🇮 Finlandia</option>
+                                    <option value="33">🇫🇷 Francia</option>
+                                    <option value="241">🇬🇦 Gabón</option>
+                                    <option value="220">🇬🇲 Gambia</option>
+                                    <option value="995">🇬🇪 Georgia</option>
+                                    <option value="233">🇬🇭 Ghana</option>
+                                    <option value="350">🇬🇮 Gibraltar</option>
+                                    <option value="30">🇬🇷 Grecia</option>
+                                    <option value="299">🇬🇱 Groenlandia</option>
+                                    <option value="1">🇬🇩 Granada</option>
+                                    <option value="590">🇬🇵 Guadalupe</option>
+                                    <option value="1">🇬🇺 Guam</option>
+                                    <option value="502">🇬🇹 Guatemala</option>
+                                    <option value="44">🇬🇬 Guernsey</option>
+                                    <option value="224">🇬🇳 Guinea</option>
+                                    <option value="245">🇬🇼 Guinea-Bisáu</option>
+                                    <option value="240">🇬🇶 Guinea Ecuatorial</option>
+                                    <option value="592">🇬🇾 Guyana</option>
+                                    <option value="594">🇬🇫 Guayana Francesa</option>
+                                    <option value="509">🇭🇹 Haití</option>
+                                    <option value="504">🇭🇳 Honduras</option>
+                                    <option value="852">🇭🇰 Hong Kong</option>
+                                    <option value="36">🇭🇺 Hungría</option>
+                                    <option value="44">🇮🇲 Isla de Man</option>
+                                    <option value="1">🇰🇾 Islas Caimán</option>
+                                    <option value="682">🇨🇰 Islas Cook</option>
+                                    <option value="298">🇫🇴 Islas Feroe</option>
+                                    <option value="500">🇫🇰 Islas Malvinas</option>
+                                    <option value="1">🇲🇵 Islas Marianas del Norte</option>
+                                    <option value="692">🇲🇭 Islas Marshall</option>
+                                    <option value="677">🇸🇧 Islas Salomón</option>
+                                    <option value="1">🇹🇨 Islas Turcas y Caicos</option>
+                                    <option value="1">🇻🇬 Islas Vírgenes Británicas</option>
+                                    <option value="1">🇻🇮 Islas Vírgenes de EE.UU.</option>
+                                    <option value="972">🇮🇱 Israel</option>
+                                    <option value="354">🇮🇸 Islandia</option>
+                                    <option value="91">🇮🇳 India</option>
+                                    <option value="62">🇮🇩 Indonesia</option>
+                                    <option value="964">🇮🇶 Irak</option>
+                                    <option value="98">🇮🇷 Irán</option>
+                                    <option value="353">🇮🇪 Irlanda</option>
+                                    <option value="39">🇮🇹 Italia</option>
+                                    <option value="1">🇯🇲 Jamaica</option>
+                                    <option value="81">🇯🇵 Japón</option>
+                                    <option value="44">🇯🇪 Jersey</option>
+                                    <option value="962">🇯🇴 Jordania</option>
+                                    <option value="7">🇰🇿 Kazajistán</option>
+                                    <option value="254">🇰🇪 Kenia</option>
+                                    <option value="686">🇰🇮 Kiribati</option>
+                                    <option value="996">🇰🇬 Kirguistán</option>
+                                    <option value="383">🇽🇰 Kosovo</option>
+                                    <option value="965">🇰🇼 Kuwait</option>
+                                    <option value="856">🇱🇦 Laos</option>
+                                    <option value="371">🇱🇻 Letonia</option>
+                                    <option value="961">🇱🇧 Líbano</option>
+                                    <option value="266">🇱🇸 Lesoto</option>
+                                    <option value="231">🇱🇷 Liberia</option>
+                                    <option value="218">🇱🇾 Libia</option>
+                                    <option value="423">🇱🇮 Liechtenstein</option>
+                                    <option value="370">🇱🇹 Lituania</option>
+                                    <option value="352">🇱🇺 Luxemburgo</option>
+                                    <option value="853">🇲🇴 Macao</option>
+                                    <option value="389">🇲🇰 Macedonia del Norte</option>
+                                    <option value="261">🇲🇬 Madagascar</option>
+                                    <option value="265">🇲🇼 Malaui</option>
+                                    <option value="60">🇲🇾 Malasia</option>
+                                    <option value="960">🇲🇻 Maldivas</option>
+                                    <option value="223">🇲🇱 Mali</option>
+                                    <option value="356">🇲🇹 Malta</option>
+                                    <option value="212">🇲🇦 Marruecos</option>
+                                    <option value="596">🇲🇶 Martinica</option>
+                                    <option value="222">🇲🇷 Mauritania</option>
+                                    <option value="230">🇲🇺 Mauricio</option>
+                                    <option value="262">🇾🇹 Mayotte</option>
+                                    <option value="52">🇲🇽 México</option>
+                                    <option value="691">🇫🇲 Micronesia</option>
+                                    <option value="373">🇲🇩 Moldavia</option>
+                                    <option value="377">🇲🇨 Mónaco</option>
+                                    <option value="976">🇲🇳 Mongolia</option>
+                                    <option value="382">🇲🇪 Montenegro</option>
+                                    <option value="1">🇲🇸 Montserrat</option>
+                                    <option value="258">🇲🇿 Mozambique</option>
+                                    <option value="95">🇲🇲 Myanmar (Birmania)</option>
+                                    <option value="264">🇳🇦 Namibia</option>
+                                    <option value="674">🇳🇷 Nauru</option>
+                                    <option value="977">🇳🇵 Nepal</option>
+                                    <option value="505">🇳🇮 Nicaragua</option>
+                                    <option value="227">🇳🇪 Níger</option>
+                                    <option value="234">🇳🇬 Nigeria</option>
+                                    <option value="683">🇳🇺 Niue</option>
+                                    <option value="47">🇳🇴 Noruega</option>
+                                    <option value="687">🇳🇨 Nueva Caledonia</option>
+                                    <option value="64">🇳🇿 Nueva Zelanda</option>
+                                    <option value="968">🇴🇲 Omán</option>
+                                    <option value="31">🇳🇱 Países Bajos</option>
+                                    <option value="92">🇵🇰 Pakistán</option>
+                                    <option value="680">🇵🇼 Palaos</option>
+                                    <option value="970">🇵🇸 Palestina</option>
+                                    <option value="507">🇵🇦 Panamá</option>
+                                    <option value="675">🇵🇬 Papúa Nueva Guinea</option>
+                                    <option value="595">🇵🇾 Paraguay</option>
+                                    <option value="689">🇵🇫 Polinesia Francesa</option>
+                                    <option value="48">🇵🇱 Polonia</option>
+                                    <option value="351">🇵🇹 Portugal</option>
+                                    <option value="1">🇵🇷 Puerto Rico</option>
+                                    <option value="44">🇬🇧 Reino Unido</option>
+                                    <option value="236">🇨🇫 República Centroafricana</option>
+                                    <option value="420">🇨🇿 República Checa</option>
+                                    <option value="1">🇩🇴 República Dominicana</option>
+                                    <option value="250">🇷🇼 Ruanda</option>
+                                    <option value="40">🇷🇴 Rumania</option>
+                                    <option value="7">🇷🇺 Rusia</option>
+                                    <option value="212">🇪🇭 Sahara Occidental</option>
+                                    <option value="685">🇼🇸 Samoa</option>
+                                    <option value="1">🇦🇸 Samoa Americana</option>
+                                    <option value="590">🇧🇱 San Bartolomé</option>
+                                    <option value="1">🇰🇳 San Cristóbal y Nieves</option>
+                                    <option value="378">🇸🇲 San Marino</option>
+                                    <option value="590">🇲🇫 San Martín</option>
+                                    <option value="508">🇵🇲 San Pedro y Miquelón</option>
+                                    <option value="1">🇻🇨 San Vicente y las Granadinas</option>
+                                    <option value="290">🇸🇭 Santa Elena</option>
+                                    <option value="1">🇱🇨 Santa Lucía</option>
+                                    <option value="239">🇸🇹 Santo Tomé y Príncipe</option>
+                                    <option value="221">🇸🇳 Senegal</option>
+                                    <option value="381">🇷🇸 Serbia</option>
+                                    <option value="248">🇸🇨 Seychelles</option>
+                                    <option value="232">🇸🇱 Sierra Leona</option>
+                                    <option value="65">🇸🇬 Singapur</option>
+                                    <option value="1">🇸🇽 Sint Maarten</option>
+                                    <option value="963">🇸🇾 Siria</option>
+                                    <option value="252">🇸🇴 Somalia</option>
+                                    <option value="94">🇱🇰 Sri Lanka</option>
+                                    <option value="27">🇿🇦 Sudáfrica</option>
+                                    <option value="249">🇸🇩 Sudán</option>
+                                    <option value="211">🇸🇸 Sudán del Sur</option>
+                                    <option value="268">🇸🇿 Suazilandia</option>
+                                    <option value="46">🇸🇪 Suecia</option>
+                                    <option value="41">🇨🇭 Suiza</option>
+                                    <option value="597">🇸🇷 Surinam</option>
+                                    <option value="47">🇸🇯 Svalbard y Jan Mayen</option>
+                                    <option value="66">🇹🇭 Tailandia</option>
+                                    <option value="886">🇹🇼 Taiwán</option>
+                                    <option value="255">🇹🇿 Tanzania</option>
+                                    <option value="992">🇹🇯 Tayikistán</option>
+                                    <option value="670">🇹🇱 Timor-Leste</option>
+                                    <option value="228">🇹🇬 Togo</option>
+                                    <option value="690">🇹🇰 Tokelau</option>
+                                    <option value="676">🇹🇴 Tonga</option>
+                                    <option value="1">🇹🇹 Trinidad y Tobago</option>
+                                    <option value="216">🇹🇳 Túnez</option>
+                                    <option value="993">🇹🇲 Turkmenistán</option>
+                                    <option value="90">🇹🇷 Turquía</option>
+                                    <option value="688">🇹🇻 Tuvalu</option>
+                                    <option value="380">🇺🇦 Ucrania</option>
+                                    <option value="256">🇺🇬 Uganda</option>
+                                    <option value="598">🇺🇾 Uruguay</option>
+                                    <option value="998">🇺🇿 Uzbekistán</option>
+                                    <option value="678">🇻🇺 Vanuatu</option>
+                                    <option value="58">🇻🇪 Venezuela</option>
+                                    <option value="84">🇻🇳 Vietnam</option>
+                                    <option value="681">🇼🇫 Wallis y Futuna</option>
+                                    <option value="253">🇩🇯 Yibuti</option>
+                                    <option value="967">🇾🇪 Yemen</option>
+                                    <option value="260">🇿🇲 Zambia</option>
+                                    <option value="263">🇿🇼 Zimbabue</option>
+                                </select>
+                                <input class="form-control" type="text" name="phone" id="phone" placeholder="963457200" required>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" required>
+                                <label class="form-check-label" for="flexCheckDefault">
+                                    Yo acepto los <a style="color: white" href="https://bit.ly/privacy_terms_document">términos y condiciones.</a>
+                                </label>
+                            </div>
+                        </div>
+                        <p style="font-size: 10px;"><i>*Al enviar tu información, te enviaremos el libro a tu WhatsApp y ocasionalmente te enviaremos ofertas/noticias/newsletters.</i></p>
+                        <br />
+                        <div class="d-grid gap-2 d-md-block">
+                            <p><input class="btn btn-outline-light" type="submit" value="Obtener mi libro"></p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+    const countToDate = new Date().setHours(new Date().getHours() + 2)
+    let previousTimeBetweenDates
+    setInterval(function() {
+        const currentDate = new Date()
+        const timeBetweenDates = Math.ceil((countToDate - currentDate) / 1000)
+        flipAllCards(timeBetweenDates)
+
+        previousTimeBetweenDates = timeBetweenDates
+    }, 250)
+</script>
+<script>
+    function flipAllCards(time) {
+        const seconds = time % 60
+        const minutes = Math.floor(time / 60) % 60
+        const hours = Math.floor(time / 3600)
+
+        flip(document.getElementById("data-hours-tens"), Math.floor(hours / 10))
+        flip(document.getElementById("data-hours-ones"), hours % 10)
+        flip(document.getElementById("data-minutes-tens"), Math.floor(minutes / 10))
+        flip(document.getElementById("data-minutes-ones"), minutes % 10)
+        flip(document.getElementById("data-seconds-tens"), Math.floor(seconds / 10))
+        flip(document.getElementById("data-seconds-ones"), seconds % 10)
+    }
+</script>
+<script>
+    function flip(flipCard, newNumber) {
+        const topHalf = flipCard.querySelector(".top")
+        const startNumber = parseInt(topHalf.textContent)
+        if (newNumber === startNumber) {return}
+
+        const bottomHalf = flipCard.querySelector(".bottom")
+        const topFlip = document.createElement("div")
+        topFlip.classList.add("top-flip")
+        const bottomFlip = document.createElement("div")
+        bottomFlip.classList.add("bottom-flip")
+
+
+        bottomHalf.textContent = startNumber
+        topFlip.textContent = startNumber
+        bottomFlip.textContent = newNumber
+
+        topFlip.addEventListener("animationstart", e => {
+            topHalf.textContent = newNumber
+        })
+        topFlip.addEventListener("animationend", e => {
+            topFlip.remove()
+        })
+        bottomFlip.addEventListener("animationend", e => {
+            bottomHalf.textContent = newNumber
+            bottomFlip.remove()
+        })
+        flipCard.append(topFlip, bottomFlip)
+    }
+</script>
+<script src="/docs/5.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+</body>
+</html>
